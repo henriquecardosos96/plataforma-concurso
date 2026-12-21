@@ -10,8 +10,8 @@ Web app leve (HTML + JS) para corrigir provas e simulados da Cesgranrio, registr
 - Funciona sem login em modo local (dados só no navegador) ou com conta Supabase.
 
 ## Estrutura
-- `web/index.html` – o app inteiro (usa supabase-js e Chart.js por CDN).
-- `web/catalogo.json` – catálogo para o modo local.
+- `docs/index.html` – o app inteiro (usa supabase-js e Chart.js por CDN).
+- `docs/catalogo.json` – catálogo para o modo local.
 - `supabase/schema.sql` – tabelas, RLS e views (já aplicado no projeto).
 - `supabase/seed_prova47.sql` – Transpetro 2026.4, Prova 47, com gabarito oficial.
 - `tools/build_data.py` – gera o catálogo e o seed.
@@ -22,7 +22,7 @@ Catálogo é leitura para usuários logados. `tentativas` e `respostas` só o do
 Views: `v_correcao`, `v_desempenho_assunto`.
 
 ## Como rodar
-Abra `web/index.html` num servidor estático (por exemplo `python -m http.server` dentro de `web/`) ou publique no GitHub Pages / Vercel.
+Abra `docs/index.html` num servidor estático (por exemplo `python -m http.server` dentro de `docs/`) ou publique no GitHub Pages / Vercel.
 A chave usada no código é a *publishable* do Supabase, feita para o navegador; a segurança vem do RLS. Nunca coloque a chave `service_role` aqui.
 
 ## Adicionar novas provas
@@ -34,3 +34,6 @@ A chave usada no código é a *publishable* do Supabase, feita para o navegador;
 - Gabarito carregado só da Prova 47. A apostila não traz gabarito das demais provas.
 - Assuntos marcados "(revisar)" na prova 47 foram classificados pelo enunciado parcial.
 - Questões 1–10 (Português) estão com assunto genérico.
+
+## Publicar (GitHub Pages)
+Settings > Pages > Source: *Deploy from a branch* > Branch `main` e pasta `/docs`.

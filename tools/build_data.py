@@ -63,7 +63,7 @@ spec={
 for n,(d,a) in spec.items(): tax[n]=(E,d,a)
 prova={"codigo":"TRANSPETRO-2026.4-P47","banca":"Cesgranrio","orgao":"Transpetro","cargo":"Profissional Transpetro Nível Superior Júnior - Ênfase 19 Engenharia de Produção","ano":2026,"nome":"Transpetro 2026.4 - Prova 47 (Eng. Produção)","tipo_questao":"abcde","total_questoes":70,"gabarito_oficial":True,"fonte":"Apostila CESGRANRIO Eng. Produção, gabarito oficial de 11/08/2026"}
 qs=[{"numero":n,"bloco":tax[n][0],"disciplina":tax[n][1],"assunto":tax[n][2],"gabarito":gab[n-1]} for n in range(1,71)]
-json.dump({"provas":[prova],"questoes":{prova["codigo"]:qs}},open("web/catalogo.json","w"),ensure_ascii=False,indent=1)
+json.dump({"provas":[prova],"questoes":{prova["codigo"]:qs}},open("docs/catalogo.json","w"),ensure_ascii=False,indent=1)
 def q(s): return "'"+s.replace("'","''")+"'"
 sql=["-- Carga inicial: Transpetro 2026.4 Prova 47. Rode depois do schema.sql.",
 "insert into public.provas (codigo,banca,orgao,cargo,ano,nome,tipo_questao,total_questoes,gabarito_oficial,fonte) values ("+",".join([q(prova[k]) if isinstance(prova[k],str) else str(prova[k]).lower() for k in ["codigo","banca","orgao","cargo","ano","nome","tipo_questao","total_questoes","gabarito_oficial","fonte"]])+") on conflict (codigo) do nothing;",
