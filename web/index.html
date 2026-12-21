@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plataforma de Estudos – Provas e Simulados</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e7ee;--ac:#2f6fed;--ok:#1a9e5c;--er:#d64545;--wa:#e0a100}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
+header{background:#14213d;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;flex:1}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{border:0;background:none;padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer;color:var(--mu)}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.card h3{margin:0 0 8px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:32px;font-weight:700}.sm{font-size:13px;color:var(--mu)}
+.ok{color:var(--ok)}.er{color:var(--er)}.wa{color:var(--wa)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}
+th{color:var(--mu);font-weight:600;font-size:12px}
+.bar{height:8px;background:#e8ecf3;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+button.b,input,select,textarea{font:inherit}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+button.b.g{background:#e8ecf3;color:var(--tx)}button.b.r{background:var(--er)}
+input,select,textarea{border:1px solid var(--bd);border-radius:8px;padding:8px;background:#fff;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.q{display:grid;grid-template-columns:34px repeat(5,1fr);gap:4px;align-items:center;margin:3px 0}
+.q span{font-size:13px;color:var(--mu)}
+.q button{border:1px solid var(--bd);background:#fff;border-radius:6px;padding:6px 0;cursor:pointer}
+.q button.s{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:#e8ecf3}
+.pill.ok{background:#dcf5e8}.pill.er{background:#fbe0e0}.pill.wa{background:#fff2cc}
+.timer{font-size:34px;font-variant-numeric:tabular-nums;font-weight:700}
+.hide{display:none}canvas{max-height:300px}
+#login{max-width:340px;margin:60px auto}
+@media print{nav,header button{display:none}}
+</style>
+</head>
+<body>
+<header><h1>📊 Plataforma de Estudos – Provas e Simulados</h1><span id="who" class="sm" style="color:#cfd8ee"></span><button class="b g" id="sair" onclick="sair()" hidden>Sair</button></header>
+
+<div id="login" class="card">
+  <h3>Entrar</h3>
+  <div class="row"><input id="em" type="email" placeholder="e-mail" style="width:100%"></div>
+  <div class="row"><input id="pw" type="password" placeholder="senha (mín. 6)" style="width:100%"></div>
+  <div class="row"><button class="b" onclick="entrar()">Entrar</button><button class="b g" onclick="criarConta()">Criar conta</button></div>
+  <div class="row"><button class="b g" onclick="modoLocal()">Usar sem login (dados só neste navegador)</button></div>
+  <p id="lmsg" class="sm"></p>
+</div>
+
+<div id="app" hidden>
+<nav id="nav"></nav>
+<main id="view"></main>
+</div>
+
+<script>
+const SUPABASE_URL="https://qrsyzvbwgrysrzqlmeqd.supabase.co";
+const SUPABASE_KEY="sb_publishable_PZBRmjy3gc7_LAjHu-awsA_dIbKmg9J";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let LOCAL=false, USER=null;
+const S={provas:[],questoes:[],edital:[],tentativas:[],respostas:[]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS="plataforma_estudos_v1";
+
+/* ---------- camada de dados ---------- */
+async function carregar(){
+  if(LOCAL){
+    const cat=await (await fetch("catalogo.json")).json();
+    const st=JSON.parse(localStorage.getItem(LS)||'{"tentativas":[],"respostas":[]}');
+    S.provas=cat.provas.map(p=>({...p,id:p.codigo}));
+    S.questoes=[];
+    for(const p of S.provas)for(const q of cat.questoes[p.codigo])S.questoes.push({...q,id:p.codigo+"#"+q.numero,prova_id:p.id});
+    const seen=new Set();S.edital=[];
+    for(const q of S.questoes){const k=q.disciplina+"|"+q.assunto;if(!seen.has(k)){seen.add(k);S.edital.push({bloco:q.bloco,disciplina:q.disciplina,assunto:q.assunto})}}
+    S.tentativas=st.tentativas;S.respostas=st.respostas;return;
+  }
+  const [p,q,e,t,r]=await Promise.all([
+    sb.from("provas").select("*").order("ano",{ascending:false}),
+    sb.from("questoes").select("*").order("numero").range(0,4999),
+    sb.from("edital_topicos").select("*"),
+    sb.from("tentativas").select("*").order("iniciada_em"),
+    sb.from("respostas").select("tentativa_id,questao_id,resposta").range(0,19999)]);
+  for(const x of [p,q,e,t,r]) if(x.error) throw x.error;
+  S.provas=p.data;S.questoes=q.data;S.edital=e.data;S.tentativas=t.data;S.respostas=r.data;
+}
+async function salvarTentativa(provaId,modo,ini,fim,resp,obs){
+  if(LOCAL){
+    const id="t"+Date.now();
+    S.tentativas.push({id,prova_id:provaId,modo,iniciada_em:ini,finalizada_em:fim,observacao:obs});
+    for(const [qid,a] of Object.entries(resp))S.respostas.push({tentativa_id:id,questao_id:qid,resposta:a});
+    localStorage.setItem(LS,JSON.stringify({tentativas:S.tentativas,respostas:S.respostas}));return id;
+  }
+  const {data,error}=await sb.from("tentativas").insert({prova_id:provaId,modo,iniciada_em:ini,finalizada_em:fim,observacao:obs}).select().single();
+  if(error)throw error;
+  const rows=Object.entries(resp).map(([questao_id,resposta])=>({tentativa_id:data.id,questao_id,resposta}));
+  if(rows.length){const r=await sb.from("respostas").insert(rows);if(r.error)throw r.error}
+  return data.id;
+}
+async function apagarTentativa(id){
+  if(LOCAL){S.tentativas=S.tentativas.filter(t=>t.id!==id);S.respostas=S.respostas.filter(r=>r.tentativa_id!==id);
+    localStorage.setItem(LS,JSON.stringify({tentativas:S.tentativas,respostas:S.respostas}));return}
+  const {error}=await sb.from("tentativas").delete().eq("id",id);if(error)throw error;
+}
+
+/* ---------- correção ---------- */
+const qById=()=>Object.fromEntries(S.questoes.map(q=>[q.id,q]));
+function corrigir(tid){
+  const Q=qById();const rs=S.respostas.filter(r=>r.tentativa_id===tid);
+  return rs.map(r=>{const q=Q[r.questao_id];if(!q)return null;
+    let res;if(!q.gabarito)res="sem_gabarito";else if(q.gabarito==="ANULADA")res="anulada";
+    else if(!r.resposta)res="branco";else res=r.resposta===q.gabarito?"acerto":"erro";
+    return {q,marcou:r.resposta,res}}).filter(Boolean).sort((a,b)=>a.q.numero-b.q.numero);
+}
+function resumo(t){
+  const c=corrigir(t.id);const ac=c.filter(x=>x.res==="acerto").length;
+  const val=c.filter(x=>["acerto","erro","branco"].includes(x.res)).length;
+  const dur=t.finalizada_em?(new Date(t.finalizada_em)-new Date(t.iniciada_em))/60000:null;
+  return {c,ac,er:c.filter(x=>x.res==="erro").length,br:c.filter(x=>x.res==="branco").length,val,pct:val?100*ac/val:null,dur};
+}
+const fmtD=s=>new Date(s).toLocaleDateString("pt-BR");
+const fmtDH=s=>new Date(s).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+const fmtMin=m=>m==null?"–":(m>=60?Math.floor(m/60)+"h"+String(Math.round(m%60)).padStart(2,"0"):Math.round(m)+" min");
+const pct=x=>x==null?"–":x.toFixed(1).replace(".",",")+"%";
+const cor=p=>p==null?"":p>=70?"ok":p>=50?"wa":"er";
+function agregar(chave){ // por disciplina ou assunto, todas as tentativas
+  const m={};for(const t of S.tentativas)for(const x of corrigir(t.id)){
+    if(!["acerto","erro","branco"].includes(x.res))continue;
+    const k=chave(x.q);m[k]??={k,bloco:x.q.bloco,disciplina:x.q.disciplina,assunto:x.q.assunto,t:0,a:0,e:0,b:0};
+    m[k].t++;if(x.res==="acerto")m[k].a++;else if(x.res==="erro")m[k].e++;else m[k].b++}
+  return Object.values(m).map(o=>({...o,p:100*o.a/o.t}));
+}
+
+/* ---------- telas ---------- */
+const TABS=[["painel","Painel"],["registrar","Registrar prova"],["historico","Histórico"],["analise","Erros × conteúdo"],["importar","Importar"]];
+let TAB="painel",CH=[];
+function nav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===TAB?"on":""}" onclick="ir('${k}')">${l}</button>`).join("")}
+function ir(t){TAB=t;nav();render()}
+function chart(id,cfg){const el=document.getElementById(id);if(!el)return;CH.push(new Chart(el,cfg))}
+function render(){CH.forEach(c=>c.destroy());CH=[];({painel:vPainel,registrar:vRegistrar,historico:vHistorico,analise:vAnalise,importar:vImportar})[TAB]()}
+
+function vPainel(){
+  const T=S.tentativas.map(t=>({t,r:resumo(t)})).filter(x=>x.r.val);
+  const ac=T.reduce((s,x)=>s+x.r.ac,0),val=T.reduce((s,x)=>s+x.r.val,0);
+  const mins=T.reduce((s,x)=>s+(x.r.dur||0),0);
+  const disc=agregar(q=>q.disciplina).filter(d=>d.t>=3).sort((a,b)=>b.p-a.p);
+  const ass=agregar(q=>q.disciplina+"|"+q.assunto).sort((a,b)=>a.p-b.p||b.e-a.e);
+  const ult=T[T.length-1];
+  $("#view").innerHTML=`
+  <div class="grid">
+   <div class="card"><h3>Desempenho geral</h3><div class="big ${cor(val&&100*ac/val)}">${val?pct(100*ac/val):"–"}</div>
+    <div class="sm">${ac} acertos em ${val} questões • ${T.length} prova(s)/simulado(s)</div></div>
+   <div class="card"><h3>Última prova</h3>${ult?`<div class="big ${cor(ult.r.pct)}">${pct(ult.r.pct)}</div>
+    <div class="sm">${esc(S.provas.find(p=>p.id===ult.t.prova_id)?.nome||"")}<br>${fmtD(ult.t.iniciada_em)} • ${fmtMin(ult.r.dur)}</div>`:'<div class="sm">Nenhuma ainda. Registre em "Registrar prova".</div>'}</div>
+   <div class="card"><h3>Volume de estudo</h3><div class="big">${fmtMin(mins)}</div><div class="sm">${val} questões resolvidas${val&&mins?` • ${(mins/val).toFixed(1).replace(".",",")} min/questão`:""}</div></div>
+   <div class="card"><h3>Melhor / pior disciplina</h3>${disc.length?`<div class="sm">Melhor</div><b>${esc(disc[0].disciplina)}</b> <span class="ok">${pct(disc[0].p)}</span>
+    <div class="sm" style="margin-top:6px">Pior</div><b>${esc(disc[disc.length-1].disciplina)}</b> <span class="er">${pct(disc[disc.length-1].p)}</span>`:'<div class="sm">Precisa de dados.</div>'}</div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+   <div class="card"><h3>Evolução do desempenho (%)</h3><canvas id="c1"></canvas></div>
+   <div class="card"><h3>Evolução por bloco (%)</h3><canvas id="c2"></canvas></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+   <div class="card"><h3>Análise por disciplina</h3><canvas id="c3"></canvas></div>
+   <div class="card"><h3>10 assuntos mais fracos</h3>${tabAssuntos(ass.slice(0,10))}</div>
+  </div>`;
+  if(T.length){
+    const lab=T.map(x=>fmtD(x.t.iniciada_em));
+    chart("c1",{type:"line",data:{labels:lab,datasets:[{label:"% acerto",data:T.map(x=>+x.r.pct.toFixed(1)),borderColor:"#2f6fed",tension:.25}]},options:{scales:{y:{min:0,max:100}}}});
+    const blocos=[...new Set(S.questoes.map(q=>q.bloco))];const cs=["#2f6fed","#e0a100","#1a9e5c"];
+    chart("c2",{type:"line",data:{labels:lab,datasets:blocos.map((b,i)=>({label:b,borderColor:cs[i%3],tension:.25,data:T.map(x=>{const f=x.r.c.filter(y=>y.q.bloco===b&&["acerto","erro","branco"].includes(y.res));return f.length?+(100*f.filter(y=>y.res==="acerto").length/f.length).toFixed(1):null})}))},options:{scales:{y:{min:0,max:100}}}});
+    const d=agregar(q=>q.disciplina).sort((a,b)=>a.p-b.p);
+    chart("c3",{type:"bar",data:{labels:d.map(x=>x.disciplina),datasets:[{label:"% acerto",data:d.map(x=>+x.p.toFixed(1)),backgroundColor:d.map(x=>x.p>=70?"#1a9e5c":x.p>=50?"#e0a100":"#d64545")}]},options:{indexAxis:"y",scales:{x:{min:0,max:100}},plugins:{legend:{display:false}}}});
+  }
+}
+function tabAssuntos(a){
+  if(!a.length)return '<div class="sm">Sem dados ainda.</div>';
+  return `<table><tr><th>Assunto</th><th>Acerto</th><th></th></tr>${a.map(x=>`<tr><td>${esc(x.assunto)}<div class="sm">${esc(x.disciplina)}</div></td><td class="${cor(x.p)}">${pct(x.p)}<div class="sm">${x.a}/${x.t}</div></td><td style="width:70px"><div class="bar"><i style="width:${x.p}%"></i></div></td></tr>`).join("")}</table>`;
+}
+
+/* registrar */
+let REG={prova:null,resp:{},t0:null,tick:null,modo:"cronometro"};
+function vRegistrar(){
+  const sv=JSON.parse(localStorage.getItem("cron_ativo")||"null");
+  if(sv&&!REG.t0){REG.t0=sv.t0;REG.prova=sv.prova;REG.resp=sv.resp||{};}
+  const ps=S.provas;if(!REG.prova)REG.prova=ps[0]?.id;
+  $("#view").innerHTML=`<div class="card">
+   <div class="row"><select id="rp" onchange="REG.prova=this.value;REG.resp={};vRegistrar()">${ps.map(p=>`<option value="${p.id}" ${p.id===REG.prova?"selected":""}>${esc(p.nome)}</option>`).join("")}</select>
+   <select id="rm" onchange="REG.modo=this.value;vRegistrar()"><option value="cronometro" ${REG.modo=="cronometro"?"selected":""}>Cronômetro</option><option value="manual" ${REG.modo=="manual"?"selected":""}>Lançar prova já feita</option></select></div>
+   ${REG.modo==="cronometro"?`<div class="row"><div class="timer" id="tm">00:00:00</div>
+     ${REG.t0?'<button class="b g" onclick="cancelarCron()">Descartar</button>':'<button class="b" onclick="iniciarCron()">▶ Iniciar prova</button>'}</div>
+     <div class="sm">${REG.t0?"Início: "+fmtDH(REG.t0)+". Marque as respostas e finalize.":"O horário de início é gravado ao clicar em Iniciar."}</div>`
+   :`<div class="row"><label>Início <input type="datetime-local" id="di"></label><label>Fim <input type="datetime-local" id="df"></label></div>`}
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Respostas</h3>${grade()}
+   <div class="row"><input id="ob" placeholder="observação (opcional)" style="flex:1"><button class="b" onclick="finalizar()">✔ Finalizar e corrigir</button></div></div>`;
+  clearInterval(REG.tick);
+  if(REG.modo==="cronometro"&&REG.t0){const f=()=>{const s=Math.floor((Date.now()-new Date(REG.t0))/1000),e=document.getElementById("tm");if(e)e.textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":")};f();REG.tick=setInterval(f,1000)}
+}
+function grade(){
+  const qs=S.questoes.filter(q=>q.prova_id===REG.prova).sort((a,b)=>a.numero-b.numero);
+  return qs.map(q=>`<div class="q"><span>${q.numero}</span>${"ABCDE".split("").map(l=>`<button class="${REG.resp[q.id]===l?"s":""}" onclick="marcar('${q.id}','${l}')">${l}</button>`).join("")}</div>`).join("");
+}
+function marcar(qid,l){if(REG.resp[qid]===l)delete REG.resp[qid];else REG.resp[qid]=l;persistCron();const y=scrollY;vRegistrar();scrollTo(0,y)}
+function persistCron(){if(REG.t0)localStorage.setItem("cron_ativo",JSON.stringify({t0:REG.t0,prova:REG.prova,resp:REG.resp}))}
+function iniciarCron(){REG.t0=new Date().toISOString();persistCron();vRegistrar()}
+function cancelarCron(){if(!confirm("Descartar esta tentativa?"))return;REG.t0=null;REG.resp={};localStorage.removeItem("cron_ativo");vRegistrar()}
+async function finalizar(){
+  let ini,fim;
+  if(REG.modo==="cronometro"){if(!REG.t0)return alert("Clique em Iniciar prova primeiro.");ini=REG.t0;fim=new Date().toISOString()}
+  else{const a=$("#di").value,b=$("#df").value;if(!a||!b)return alert("Preencha início e fim.");ini=new Date(a).toISOString();fim=new Date(b).toISOString();if(fim<ini)return alert("O fim é anterior ao início.")}
+  if(!Object.keys(REG.resp).length&&!confirm("Nenhuma resposta marcada. Salvar mesmo assim?"))return;
+  try{const id=await salvarTentativa(REG.prova,REG.modo==="cronometro"?"cronometro":"manual",ini,fim,REG.resp,$("#ob").value||null);
+   clearInterval(REG.tick);REG.t0=null;REG.resp={};localStorage.removeItem("cron_ativo");await carregar();VER=id;ir("historico")}
+  catch(e){alert("Erro ao salvar: "+(e.message||e))}
+}
+
+/* histórico */
+let VER=null;
+function vHistorico(){
+  const T=[...S.tentativas].reverse();
+  $("#view").innerHTML=`<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Provas e simulados feitos</h3>${T.length?`<table><tr><th>Data</th><th>Início–Fim</th><th>Prova</th><th>Acertos</th><th>%</th><th></th></tr>${T.map(t=>{const r=resumo(t);const p=S.provas.find(p=>p.id===t.prova_id);
+   return `<tr><td>${fmtD(t.iniciada_em)}</td><td>${new Date(t.iniciada_em).toLocaleTimeString("pt-BR",{timeStyle:"short"})}–${t.finalizada_em?new Date(t.finalizada_em).toLocaleTimeString("pt-BR",{timeStyle:"short"}):"?"} <span class="sm">(${fmtMin(r.dur)})</span></td><td>${esc(p?.nome)}</td><td>${r.ac}/${r.val}</td><td class="${cor(r.pct)}">${pct(r.pct)}</td><td><button class="b g" onclick="VER='${t.id}';vHistorico()">ver</button> <button class="b g" onclick="del('${t.id}')">🗑</button></td></tr>`}).join("")}</table>`:'<div class="sm">Nada registrado.</div>'}</div></div>
+  <div id="det"></div>`;
+  if(VER){const t=S.tentativas.find(x=>x.id===VER);if(t)detalhe(t)}
+}
+async function del(id){if(!confirm("Apagar esta tentativa?"))return;await apagarTentativa(id);await carregar();VER=null;vHistorico()}
+function detalhe(t){
+  const r=resumo(t);
+  const por={};for(const x of r.c){const d=x.q.disciplina;por[d]??={a:0,t:0};if(["acerto","erro","branco"].includes(x.res)){por[d].t++;if(x.res==="acerto")por[d].a++}}
+  $("#det").innerHTML=`<div class="card" style="margin-top:12px"><h3>Correção: ${esc(S.provas.find(p=>p.id===t.prova_id)?.nome)} – ${fmtDH(t.iniciada_em)}</h3>
+  <div class="row"><b class="${cor(r.pct)}" style="font-size:22px">${pct(r.pct)}</b><span class="sm">${r.ac} certas • ${r.er} erradas • ${r.br} em branco</span></div>
+  <div class="row">${Object.entries(por).map(([d,v])=>`<span class="pill ${cor(100*v.a/v.t)}">${esc(d)} ${v.a}/${v.t}</span>`).join("")}</div>
+  <table><tr><th>Nº</th><th>Marcou</th><th>Gabarito</th><th></th><th>Assunto</th></tr>${r.c.map(x=>`<tr><td>${x.q.numero}</td><td>${x.marcou||"–"}</td><td>${x.q.gabarito||"?"}</td><td>${{acerto:"✅",erro:"❌",branco:"⬜",anulada:"🔶",sem_gabarito:"❔"}[x.res]}</td><td>${esc(x.q.assunto)}<div class="sm">${esc(x.q.disciplina)}</div></td></tr>`).join("")}</table></div>`;
+  $("#det").scrollIntoView({behavior:"smooth"});
+}
+
+/* análise: erros x conteúdo */
+function vAnalise(){
+  const ass=agregar(q=>q.disciplina+"|"+q.assunto);const mapa=Object.fromEntries(ass.map(a=>[a.disciplina+"|"+a.assunto,a]));
+  const edit=[...S.edital].map(e=>{const a=mapa[e.disciplina+"|"+e.assunto];return {...e,a}});
+  const prior=ass.filter(a=>a.p<70).sort((x,y)=>y.e-x.e||x.p-y.p);
+  const disc=agregar(q=>q.disciplina).sort((a,b)=>a.p-b.p);
+  $("#view").innerHTML=`<div class="grid">
+   <div class="card"><h3>Prioridades de estudo (&lt;70% de acerto)</h3>${prior.length?`<table><tr><th>Assunto</th><th>Erros</th><th>Acerto</th></tr>${prior.map(a=>`<tr><td>${esc(a.assunto)}<div class="sm">${esc(a.disciplina)}</div></td><td class="er">${a.e+a.b}</td><td class="${cor(a.p)}">${pct(a.p)}</td></tr>`).join("")}</table>`:'<div class="sm">Sem dados ou sem assuntos fracos.</div>'}</div>
+   <div class="card"><h3>Erros por disciplina</h3><canvas id="c4"></canvas></div></div>
+  <div class="card" style="margin-top:12px"><h3>Conteúdo do edital × seu desempenho</h3>
+   <div class="sm">Cada linha é um assunto cobrado na prova. "Não praticado" = nunca apareceu nas suas tentativas.</div>
+   <table><tr><th>Bloco / disciplina</th><th>Assunto</th><th>Questões</th><th>Acerto</th></tr>${edit.sort((a,b)=>(a.a?a.a.p:-1)-(b.a?b.a.p:-1)).map(e=>`<tr><td>${esc(e.bloco)}<div class="sm">${esc(e.disciplina)}</div></td><td>${esc(e.assunto)}</td><td>${e.a?e.a.t:0}</td><td>${e.a?`<span class="${cor(e.a.p)}">${pct(e.a.p)}</span>`:'<span class="pill">não praticado</span>'}</td></tr>`).join("")}</table></div>`;
+  if(disc.length)chart("c4",{type:"bar",data:{labels:disc.map(d=>d.disciplina),datasets:[{label:"Erros",data:disc.map(d=>d.e),backgroundColor:"#d64545"},{label:"Brancos",data:disc.map(d=>d.b),backgroundColor:"#9aa4b5"},{label:"Acertos",data:disc.map(d=>d.a),backgroundColor:"#1a9e5c"}]},options:{indexAxis:"y",scales:{x:{stacked:true},y:{stacked:true}}}});
+}
+
+/* importar CSV */
+function vImportar(){
+  $("#view").innerHTML=`<div class="card"><h3>Importar marcações por CSV</h3>
+  <p class="sm">Colunas: <code>numero,resposta</code> (resposta A–E ou vazio). Uma prova por arquivo. Exemplo:<br><code>1,C<br>2,B<br>3,</code></p>
+  <div class="row"><select id="ip">${S.provas.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join("")}</select></div>
+  <div class="row"><label>Início <input type="datetime-local" id="ii"></label><label>Fim <input type="datetime-local" id="if"></label></div>
+  <div class="row"><input type="file" id="cf" accept=".csv,.txt"></div>
+  <div class="row"><textarea id="ct" rows="5" placeholder="ou cole aqui: 1,C" style="width:100%"></textarea></div>
+  <div class="row"><button class="b" onclick="importar()">Importar e corrigir</button></div></div>
+  <div class="card" style="margin-top:12px"><h3>Foto das marcações</h3><p class="sm">Envie a foto do cartão ou do caderno para o Claude no chat. Ele devolve o CSV pronto para colar aqui.</p></div>`;
+}
+async function importar(){
+  let txt=$("#ct").value;const f=$("#cf").files[0];if(f)txt=await f.text();
+  const a=$("#ii").value,b=$("#if").value;if(!txt.trim())return alert("Sem dados.");if(!a||!b)return alert("Informe início e fim.");
+  const prova=$("#ip").value,Q=Object.fromEntries(S.questoes.filter(q=>q.prova_id===prova).map(q=>[q.numero,q.id]));
+  const resp={};let bad=[];
+  for(const ln of txt.split(/\r?\n/)){const m=ln.trim().match(/^(\d+)\s*[,;\t ]\s*([A-Ea-e])?\s*$/);if(!m){if(ln.trim()&&!/^n[uú]mero/i.test(ln.trim()))bad.push(ln);continue}
+    const id=Q[+m[1]];if(!id){bad.push(ln);continue}if(m[2])resp[id]=m[2].toUpperCase()}
+  if(bad.length&&!confirm("Linhas ignoradas: "+bad.slice(0,5).join(" | ")+". Continuar?"))return;
+  try{const id=await salvarTentativa(prova,"importado",new Date(a).toISOString(),new Date(b).toISOString(),resp,null);await carregar();VER=id;ir("historico")}catch(e){alert("Erro: "+(e.message||e))}
+}
+
+/* ---------- login ---------- */
+async function iniciar(){
+  $("#login").hidden=true;$("#app").hidden=false;$("#sair").hidden=false;
+  $("#who").textContent=LOCAL?"modo local":USER.email;
+  try{await carregar()}catch(e){alert("Erro ao carregar dados: "+(e.message||e));return}
+  nav();render();
+}
+async function entrar(){const {data,error}=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});
+  if(error)return $("#lmsg").textContent=error.message;USER=data.user;iniciar()}
+async function criarConta(){const {data,error}=await sb.auth.signUp({email:$("#em").value,password:$("#pw").value});
+  if(error)return $("#lmsg").textContent=error.message;
+  if(!data.session)return $("#lmsg").textContent="Conta criada. Confirme o e-mail e depois clique em Entrar.";USER=data.user;iniciar()}
+function modoLocal(){LOCAL=true;iniciar()}
+async function sair(){if(!LOCAL)await sb.auth.signOut();location.reload()}
+sb.auth.getSession().then(({data})=>{if(data.session){USER=data.session.user;iniciar()}});
+</script>
+</body>
+</html>

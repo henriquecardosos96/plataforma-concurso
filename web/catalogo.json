@@ -1,0 +1,510 @@
+{
+ "provas": [
+  {
+   "codigo": "TRANSPETRO-2026.4-P47",
+   "banca": "Cesgranrio",
+   "orgao": "Transpetro",
+   "cargo": "Profissional Transpetro Nível Superior Júnior - Ênfase 19 Engenharia de Produção",
+   "ano": 2026,
+   "nome": "Transpetro 2026.4 - Prova 47 (Eng. Produção)",
+   "tipo_questao": "abcde",
+   "total_questoes": 70,
+   "gabarito_oficial": true,
+   "fonte": "Apostila CESGRANRIO Eng. Produção, gabarito oficial de 11/08/2026"
+  }
+ ],
+ "questoes": {
+  "TRANSPETRO-2026.4-P47": [
+   {
+    "numero": 1,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "C"
+   },
+   {
+    "numero": 2,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "B"
+   },
+   {
+    "numero": 3,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "A"
+   },
+   {
+    "numero": 4,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "E"
+   },
+   {
+    "numero": 5,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "D"
+   },
+   {
+    "numero": 6,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "A"
+   },
+   {
+    "numero": 7,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "D"
+   },
+   {
+    "numero": 8,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "C"
+   },
+   {
+    "numero": 9,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "B"
+   },
+   {
+    "numero": 10,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Portuguesa",
+    "assunto": "Interpretação e gramática (geral)",
+    "gabarito": "B"
+   },
+   {
+    "numero": 11,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "B"
+   },
+   {
+    "numero": 12,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "A"
+   },
+   {
+    "numero": 13,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "D"
+   },
+   {
+    "numero": 14,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "A"
+   },
+   {
+    "numero": 15,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "B"
+   },
+   {
+    "numero": 16,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "C"
+   },
+   {
+    "numero": 17,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "C"
+   },
+   {
+    "numero": 18,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "E"
+   },
+   {
+    "numero": 19,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "C"
+   },
+   {
+    "numero": 20,
+    "bloco": "Conhecimentos Gerais",
+    "disciplina": "Língua Inglesa",
+    "assunto": "Compreensão de texto e vocabulário",
+    "gabarito": "D"
+   },
+   {
+    "numero": 21,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Logística e Cadeia de Suprimentos",
+    "assunto": "Efeito chicote",
+    "gabarito": "C"
+   },
+   {
+    "numero": 22,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão de Estoques",
+    "assunto": "Ponto de ressuprimento e estoque de segurança",
+    "gabarito": "D"
+   },
+   {
+    "numero": 23,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Engenharia Econômica",
+    "assunto": "VPL e fluxo de caixa",
+    "gabarito": "B"
+   },
+   {
+    "numero": 24,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Logística e Cadeia de Suprimentos",
+    "assunto": "Seleção de modal/serviço de transporte (revisar)",
+    "gabarito": "E"
+   },
+   {
+    "numero": 25,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Ergonomia e Segurança do Trabalho",
+    "assunto": "Ergonomia e posto de trabalho",
+    "gabarito": "C"
+   },
+   {
+    "numero": 26,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Logística e Cadeia de Suprimentos",
+    "assunto": "Localização e projeto de rede de terminais",
+    "gabarito": "A"
+   },
+   {
+    "numero": 27,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Logística e Cadeia de Suprimentos",
+    "assunto": "Consolidação de cargas",
+    "gabarito": "B"
+   },
+   {
+    "numero": 28,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Custos e Decisão",
+    "assunto": "Margem de contribuição e capacidade ociosa",
+    "gabarito": "A"
+   },
+   {
+    "numero": 29,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Engenharia Econômica",
+    "assunto": "Análise de sensibilidade",
+    "gabarito": "B"
+   },
+   {
+    "numero": 30,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão Ambiental e Sustentabilidade",
+    "assunto": "Avaliação de projeto com impacto ambiental",
+    "gabarito": "D"
+   },
+   {
+    "numero": 31,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Licitações e Contratos",
+    "assunto": "Impedimento e conflito de interesses (Lei 13.303)",
+    "gabarito": "E"
+   },
+   {
+    "numero": 32,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Estatística e Probabilidade",
+    "assunto": "Teorema de Bayes",
+    "gabarito": "D"
+   },
+   {
+    "numero": 33,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Pesquisa Operacional",
+    "assunto": "Mix de produção com recurso restritivo",
+    "gabarito": "A"
+   },
+   {
+    "numero": 34,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão Ambiental e Sustentabilidade",
+    "assunto": "Indicadores de ecoeficiência",
+    "gabarito": "E"
+   },
+   {
+    "numero": 35,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Organização do Trabalho",
+    "assunto": "Polivalência e flexibilidade da mão de obra",
+    "gabarito": "D"
+   },
+   {
+    "numero": 36,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Ergonomia e Segurança do Trabalho",
+    "assunto": "Hierarquia de controle de riscos",
+    "gabarito": "A"
+   },
+   {
+    "numero": 37,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão de Projetos",
+    "assunto": "Controle de mudanças de escopo",
+    "gabarito": "A"
+   },
+   {
+    "numero": 38,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão da Inovação",
+    "assunto": "Governança de portfólio de projetos",
+    "gabarito": "E"
+   },
+   {
+    "numero": 39,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Desenvolvimento de Produto",
+    "assunto": "Mudança de projeto e engenharia de valor",
+    "gabarito": "B"
+   },
+   {
+    "numero": 40,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Estratégia",
+    "assunto": "Indicadores de desempenho e BSC",
+    "gabarito": "D"
+   },
+   {
+    "numero": 41,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Desenvolvimento de Produto",
+    "assunto": "Revisão de projeto",
+    "gabarito": "C"
+   },
+   {
+    "numero": 42,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Estratégia",
+    "assunto": "Recursos e capacidades da empresa",
+    "gabarito": "D"
+   },
+   {
+    "numero": 43,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão de Projetos",
+    "assunto": "Rede de atividades e caminho crítico",
+    "gabarito": "C"
+   },
+   {
+    "numero": 44,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão da Inovação",
+    "assunto": "Inovação aberta",
+    "gabarito": "E"
+   },
+   {
+    "numero": 45,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão da Inovação",
+    "assunto": "Ciclo de vida da tecnologia e limites da melhoria incremental",
+    "gabarito": "C"
+   },
+   {
+    "numero": 46,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Estatística e Probabilidade",
+    "assunto": "Séries temporais e médias",
+    "gabarito": "D"
+   },
+   {
+    "numero": 47,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Estatística e Probabilidade",
+    "assunto": "Distribuições de probabilidade",
+    "gabarito": "B"
+   },
+   {
+    "numero": 48,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Licitações e Contratos",
+    "assunto": "LC 123/2006 e empate ficto",
+    "gabarito": "A"
+   },
+   {
+    "numero": 49,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Licitações e Contratos",
+    "assunto": "Conceitos da Lei 13.303",
+    "gabarito": "E"
+   },
+   {
+    "numero": 50,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Engenharia Econômica",
+    "assunto": "Seleção de projetos e orçamento de capital (revisar)",
+    "gabarito": "C"
+   },
+   {
+    "numero": 51,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Licitações e Contratos",
+    "assunto": "Licitação de obras (Lei 13.303)",
+    "gabarito": "A"
+   },
+   {
+    "numero": 52,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Teoria da Decisão",
+    "assunto": "Valor Monetário Esperado (VME)",
+    "gabarito": "B"
+   },
+   {
+    "numero": 53,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Teoria da Decisão",
+    "assunto": "Decisões programadas e não programadas",
+    "gabarito": "A"
+   },
+   {
+    "numero": 54,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Estratégia",
+    "assunto": "Matriz importância-desempenho",
+    "gabarito": "C"
+   },
+   {
+    "numero": 55,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão por Processos",
+    "assunto": "BPM CBOK: ciclo de vida",
+    "gabarito": "B"
+   },
+   {
+    "numero": 56,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Qualidade",
+    "assunto": "Capacidade do processo (Cp e Cpk)",
+    "gabarito": "E"
+   },
+   {
+    "numero": 57,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Organização do Trabalho",
+    "assunto": "Administração científica",
+    "gabarito": "D"
+   },
+   {
+    "numero": 58,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão da Informação",
+    "assunto": "Qualidade de dados",
+    "gabarito": "C"
+   },
+   {
+    "numero": 59,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Confiabilidade e Manutenção",
+    "assunto": "Taxa de falhas e vida útil",
+    "gabarito": "B"
+   },
+   {
+    "numero": 60,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Organização do Trabalho",
+    "assunto": "Estudo de tempos e tempo-padrão",
+    "gabarito": "E"
+   },
+   {
+    "numero": 61,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Planejamento e Controle da Produção",
+    "assunto": "S&OP",
+    "gabarito": "A"
+   },
+   {
+    "numero": 62,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Confiabilidade e Manutenção",
+    "assunto": "CMMS e EAM",
+    "gabarito": "A"
+   },
+   {
+    "numero": 63,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão do Conhecimento",
+    "assunto": "Modelo SECI",
+    "gabarito": "D"
+   },
+   {
+    "numero": 64,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Planejamento e Controle da Produção",
+    "assunto": "Eficiência, utilização e OEE",
+    "gabarito": "C"
+   },
+   {
+    "numero": 65,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Tecnologia da Informação",
+    "assunto": "Computação em nuvem",
+    "gabarito": "A"
+   },
+   {
+    "numero": 66,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Gestão de Estoques",
+    "assunto": "Revisão periódica",
+    "gabarito": "D"
+   },
+   {
+    "numero": 67,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Licitações e Contratos",
+    "assunto": "Fiscalização de contratos",
+    "gabarito": "D"
+   },
+   {
+    "numero": 68,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Organização do Trabalho",
+    "assunto": "Estruturas e arranjos organizacionais (revisar)",
+    "gabarito": "A"
+   },
+   {
+    "numero": 69,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Confiabilidade e Manutenção",
+    "assunto": "Gestão de ativos",
+    "gabarito": "E"
+   },
+   {
+    "numero": 70,
+    "bloco": "Conhecimentos Específicos",
+    "disciplina": "Arranjo Físico",
+    "assunto": "Projeto de layout e posto de trabalho",
+    "gabarito": "E"
+   }
+  ]
+ }
+}
