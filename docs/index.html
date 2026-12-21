@@ -3,52 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plataforma de Estudos – Provas e Simulados</title>
+<title>Provas e simulados</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e7ee;--ac:#2f6fed;--ok:#1a9e5c;--er:#d64545;--wa:#e0a100}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
-header{background:#14213d;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header h1{font-size:16px;margin:0;flex:1}
-nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
-nav button{border:0;background:none;padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer;color:var(--mu)}
-nav button.on{background:var(--ac);color:#fff}
-main{max-width:1100px;margin:0 auto;padding:12px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
-.card h3{margin:0 0 8px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
-.big{font-size:32px;font-weight:700}.sm{font-size:13px;color:var(--mu)}
-.ok{color:var(--ok)}.er{color:var(--er)}.wa{color:var(--wa)}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}
-th{color:var(--mu);font-weight:600;font-size:12px}
-.bar{height:8px;background:#e8ecf3;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
-button.b,input,select,textarea{font:inherit}
-button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
-button.b.g{background:#e8ecf3;color:var(--tx)}button.b.r{background:var(--er)}
-input,select,textarea{border:1px solid var(--bd);border-radius:8px;padding:8px;background:#fff;max-width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.q{display:grid;grid-template-columns:34px repeat(5,1fr);gap:4px;align-items:center;margin:3px 0}
-.q span{font-size:13px;color:var(--mu)}
-.q button{border:1px solid var(--bd);background:#fff;border-radius:6px;padding:6px 0;cursor:pointer}
-.q button.s{background:var(--ac);color:#fff;border-color:var(--ac)}
-.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:#e8ecf3}
-.pill.ok{background:#dcf5e8}.pill.er{background:#fbe0e0}.pill.wa{background:#fff2cc}
-.timer{font-size:34px;font-variant-numeric:tabular-nums;font-weight:700}
+:root{--paper:#F4F6F7;--ink:#161A22;--mu:#5B6472;--rule:#C9CFD6;--hit:#0E6B4F;--miss:#C42B2B;--mid:#8A6D00;--mark:#F7DC4A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif}
+h3,.serif{font-family:Newsreader,Georgia,serif}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 20px 0;max-width:1080px;margin:0 auto}
+header h1{font:600 22px/1.1 Newsreader,Georgia,serif;margin:0;flex:1;letter-spacing:-.01em}
+#who{color:var(--mu);font-size:13px}
+nav{display:flex;gap:22px;flex-wrap:wrap;max-width:1080px;margin:10px auto 0;padding:0 20px;border-bottom:1px solid var(--ink)}
+nav button{border:0;background:none;padding:10px 0 9px;font:500 15px "Public Sans",sans-serif;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button.on{color:var(--ink);border-bottom-color:var(--ink)}
+nav button:hover{color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:6px 20px 60px}
+.grid{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{padding:22px 0 18px;border-bottom:1px solid var(--rule)}
+.card h3{font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:-.005em}
+.big{font:400 54px/1 Newsreader,Georgia,serif;letter-spacing:-.02em;display:inline;background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 3px;margin-left:-3px}
+.big.er,.big.wa,.big.ok{color:var(--ink)}
+.sm{font-size:13px;color:var(--mu)}
+.ok{color:var(--hit)}.er{color:var(--miss)}.wa{color:var(--mid)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:500;font-size:13px;border-bottom:1px solid var(--ink)}
+.bar{height:6px;background:#DDE2E7}.bar i{display:block;height:100%;background:var(--ink)}
+button.b{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:2px;padding:9px 16px;font:500 14px "Public Sans",sans-serif;cursor:pointer}
+button.b:hover{background:#2c3340}
+button.b.g{background:transparent;color:var(--ink);border-color:var(--ink)}
+button.b.g:hover{background:#E6EAED}
+input,select,textarea{font:inherit;border:1px solid var(--ink);border-radius:2px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}
+label{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+:focus-visible{outline:3px solid var(--mark);outline-offset:1px;box-shadow:0 0 0 4px var(--ink)}
+.q{display:grid;grid-template-columns:34px repeat(5,38px);gap:8px;align-items:center;margin:5px 0}
+.q span{font:400 15px Newsreader,serif;color:var(--mu);text-align:right;padding-right:6px}
+.q button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font:500 12px "Public Sans";color:var(--ink);cursor:pointer;padding:0}
+.q button.s{background:var(--ink);color:#fff}
+.tag{display:inline-block;padding:0 6px;border:1px solid var(--rule);font-size:12px;margin:0 6px 4px 0}
+.tag.ok{border-color:var(--hit)}.tag.er{border-color:var(--miss)}.tag.wa{border-color:var(--mid)}
+.timer{font:400 56px/1 Newsreader,serif;font-variant-numeric:tabular-nums}
+.res{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-1px;margin-right:6px}
+.res.acerto{background:var(--hit);border-color:var(--hit)}.res.erro{background:var(--miss);border-color:var(--miss)}.res.branco{background:transparent}
+.res.anulada,.res.sem_gabarito{background:var(--mark)}
 .hide{display:none}canvas{max-height:300px}
-#login{max-width:340px;margin:60px auto}
+#login{max-width:360px;margin:56px auto;padding:0 20px}
+#login h3{font-size:26px}
+code{background:#E6EAED;padding:1px 5px;font-size:13px}
+@media (max-width:520px){.big{font-size:46px}.q{grid-template-columns:28px repeat(5,1fr);gap:4px}.q button{width:100%;max-width:38px;justify-self:center}}
 @media print{nav,header button{display:none}}
 </style>
 </head>
 <body>
-<header><h1>📊 Plataforma de Estudos – Provas e Simulados</h1><span id="who" class="sm" style="color:#cfd8ee"></span><button class="b g" id="sair" onclick="sair()" hidden>Sair</button></header>
+<header><h1>Provas e simulados</h1><span id="who" class="sm"></span><button class="b g" id="sair" onclick="sair()" hidden>Sair</button></header>
 
-<div id="login" class="card">
+<div id="login">
   <h3>Entrar</h3>
   <div class="row"><input id="em" type="email" placeholder="e-mail" style="width:100%"></div>
   <div class="row"><input id="pw" type="password" placeholder="senha (mín. 6)" style="width:100%"></div>
   <div class="row"><button class="b" onclick="entrar()">Entrar</button><button class="b g" onclick="criarConta()">Criar conta</button></div>
-  <div class="row"><button class="b g" onclick="modoLocal()">Usar sem login (dados só neste navegador)</button></div>
+  <div class="row"><button class="b g" onclick="modoLocal()">Usar sem conta (dados só neste navegador)</button></div>
   <p id="lmsg" class="sm"></p>
 </div>
 
@@ -58,6 +76,7 @@ input,select,textarea{border:1px solid var(--bd);border-radius:8px;padding:8px;b
 </div>
 
 <script>
+Chart.defaults.font.family="Public Sans, sans-serif";Chart.defaults.color="#5B6472";Chart.defaults.borderColor="#DDE2E7";
 const SUPABASE_URL="https://qrsyzvbwgrysrzqlmeqd.supabase.co";
 const SUPABASE_KEY="sb_publishable_PZBRmjy3gc7_LAjHu-awsA_dIbKmg9J";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -153,10 +172,10 @@ function vPainel(){
   $("#view").innerHTML=`
   <div class="grid">
    <div class="card"><h3>Desempenho geral</h3><div class="big ${cor(val&&100*ac/val)}">${val?pct(100*ac/val):"–"}</div>
-    <div class="sm">${ac} acertos em ${val} questões • ${T.length} prova(s)/simulado(s)</div></div>
+    <div class="sm">${ac} acertos em ${val} questões, ${T.length} prova(s) ou simulado(s)</div></div>
    <div class="card"><h3>Última prova</h3>${ult?`<div class="big ${cor(ult.r.pct)}">${pct(ult.r.pct)}</div>
-    <div class="sm">${esc(S.provas.find(p=>p.id===ult.t.prova_id)?.nome||"")}<br>${fmtD(ult.t.iniciada_em)} • ${fmtMin(ult.r.dur)}</div>`:'<div class="sm">Nenhuma ainda. Registre em "Registrar prova".</div>'}</div>
-   <div class="card"><h3>Volume de estudo</h3><div class="big">${fmtMin(mins)}</div><div class="sm">${val} questões resolvidas${val&&mins?` • ${(mins/val).toFixed(1).replace(".",",")} min/questão`:""}</div></div>
+    <div class="sm">${esc(S.provas.find(p=>p.id===ult.t.prova_id)?.nome||"")}<br>${fmtD(ult.t.iniciada_em)}, ${fmtMin(ult.r.dur)}</div>`:'<div class="sm">Nenhuma ainda. Use "Registrar prova" para lançar a primeira.</div>'}</div>
+   <div class="card"><h3>Volume de estudo</h3><div class="big">${fmtMin(mins)}</div><div class="sm">${val} questões resolvidas${val&&mins?`, ${(mins/val).toFixed(1).replace(".",",")} min por questão`:""}</div></div>
    <div class="card"><h3>Melhor / pior disciplina</h3>${disc.length?`<div class="sm">Melhor</div><b>${esc(disc[0].disciplina)}</b> <span class="ok">${pct(disc[0].p)}</span>
     <div class="sm" style="margin-top:6px">Pior</div><b>${esc(disc[disc.length-1].disciplina)}</b> <span class="er">${pct(disc[disc.length-1].p)}</span>`:'<div class="sm">Precisa de dados.</div>'}</div>
   </div>
@@ -170,11 +189,11 @@ function vPainel(){
   </div>`;
   if(T.length){
     const lab=T.map(x=>fmtD(x.t.iniciada_em));
-    chart("c1",{type:"line",data:{labels:lab,datasets:[{label:"% acerto",data:T.map(x=>+x.r.pct.toFixed(1)),borderColor:"#2f6fed",tension:.25}]},options:{scales:{y:{min:0,max:100}}}});
-    const blocos=[...new Set(S.questoes.map(q=>q.bloco))];const cs=["#2f6fed","#e0a100","#1a9e5c"];
-    chart("c2",{type:"line",data:{labels:lab,datasets:blocos.map((b,i)=>({label:b,borderColor:cs[i%3],tension:.25,data:T.map(x=>{const f=x.r.c.filter(y=>y.q.bloco===b&&["acerto","erro","branco"].includes(y.res));return f.length?+(100*f.filter(y=>y.res==="acerto").length/f.length).toFixed(1):null})}))},options:{scales:{y:{min:0,max:100}}}});
+    chart("c1",{type:"line",data:{labels:lab,datasets:[{label:"% acerto",data:T.map(x=>+x.r.pct.toFixed(1)),borderColor:"#161A22",backgroundColor:"#161A22",borderWidth:2,pointRadius:4,tension:0}]},options:{scales:{y:{min:0,max:100}}}});
+    const blocos=[...new Set(S.questoes.map(q=>q.bloco))];const cs=["#161A22","#C42B2B","#0E6B4F"];
+    chart("c2",{type:"line",data:{labels:lab,datasets:blocos.map((b,i)=>({label:b,borderColor:cs[i%3],backgroundColor:cs[i%3],borderWidth:2,pointRadius:3,tension:0,data:T.map(x=>{const f=x.r.c.filter(y=>y.q.bloco===b&&["acerto","erro","branco"].includes(y.res));return f.length?+(100*f.filter(y=>y.res==="acerto").length/f.length).toFixed(1):null})}))},options:{scales:{y:{min:0,max:100}}}});
     const d=agregar(q=>q.disciplina).sort((a,b)=>a.p-b.p);
-    chart("c3",{type:"bar",data:{labels:d.map(x=>x.disciplina),datasets:[{label:"% acerto",data:d.map(x=>+x.p.toFixed(1)),backgroundColor:d.map(x=>x.p>=70?"#1a9e5c":x.p>=50?"#e0a100":"#d64545")}]},options:{indexAxis:"y",scales:{x:{min:0,max:100}},plugins:{legend:{display:false}}}});
+    chart("c3",{type:"bar",data:{labels:d.map(x=>x.disciplina),datasets:[{label:"% acerto",data:d.map(x=>+x.p.toFixed(1)),backgroundColor:d.map(x=>x.p>=70?"#0E6B4F":x.p>=50?"#F7DC4A":"#C42B2B")}]},options:{indexAxis:"y",scales:{x:{min:0,max:100}},plugins:{legend:{display:false}}}});
   }
 }
 function tabAssuntos(a){
@@ -192,12 +211,12 @@ function vRegistrar(){
    <div class="row"><select id="rp" onchange="REG.prova=this.value;REG.resp={};vRegistrar()">${ps.map(p=>`<option value="${p.id}" ${p.id===REG.prova?"selected":""}>${esc(p.nome)}</option>`).join("")}</select>
    <select id="rm" onchange="REG.modo=this.value;vRegistrar()"><option value="cronometro" ${REG.modo=="cronometro"?"selected":""}>Cronômetro</option><option value="manual" ${REG.modo=="manual"?"selected":""}>Lançar prova já feita</option></select></div>
    ${REG.modo==="cronometro"?`<div class="row"><div class="timer" id="tm">00:00:00</div>
-     ${REG.t0?'<button class="b g" onclick="cancelarCron()">Descartar</button>':'<button class="b" onclick="iniciarCron()">▶ Iniciar prova</button>'}</div>
+     ${REG.t0?'<button class="b g" onclick="cancelarCron()">Descartar</button>':'<button class="b" onclick="iniciarCron()">Iniciar prova</button>'}</div>
      <div class="sm">${REG.t0?"Início: "+fmtDH(REG.t0)+". Marque as respostas e finalize.":"O horário de início é gravado ao clicar em Iniciar."}</div>`
    :`<div class="row"><label>Início <input type="datetime-local" id="di"></label><label>Fim <input type="datetime-local" id="df"></label></div>`}
   </div>
   <div class="card" style="margin-top:12px"><h3>Respostas</h3>${grade()}
-   <div class="row"><input id="ob" placeholder="observação (opcional)" style="flex:1"><button class="b" onclick="finalizar()">✔ Finalizar e corrigir</button></div></div>`;
+   <div class="row"><input id="ob" placeholder="observação (opcional)" style="flex:1"><button class="b" onclick="finalizar()">Finalizar e corrigir</button></div></div>`;
   clearInterval(REG.tick);
   if(REG.modo==="cronometro"&&REG.t0){const f=()=>{const s=Math.floor((Date.now()-new Date(REG.t0))/1000),e=document.getElementById("tm");if(e)e.textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":")};f();REG.tick=setInterval(f,1000)}
 }
@@ -223,8 +242,8 @@ async function finalizar(){
 let VER=null;
 function vHistorico(){
   const T=[...S.tentativas].reverse();
-  $("#view").innerHTML=`<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Provas e simulados feitos</h3>${T.length?`<table><tr><th>Data</th><th>Início–Fim</th><th>Prova</th><th>Acertos</th><th>%</th><th></th></tr>${T.map(t=>{const r=resumo(t);const p=S.provas.find(p=>p.id===t.prova_id);
-   return `<tr><td>${fmtD(t.iniciada_em)}</td><td>${new Date(t.iniciada_em).toLocaleTimeString("pt-BR",{timeStyle:"short"})}–${t.finalizada_em?new Date(t.finalizada_em).toLocaleTimeString("pt-BR",{timeStyle:"short"}):"?"} <span class="sm">(${fmtMin(r.dur)})</span></td><td>${esc(p?.nome)}</td><td>${r.ac}/${r.val}</td><td class="${cor(r.pct)}">${pct(r.pct)}</td><td><button class="b g" onclick="VER='${t.id}';vHistorico()">ver</button> <button class="b g" onclick="del('${t.id}')">🗑</button></td></tr>`}).join("")}</table>`:'<div class="sm">Nada registrado.</div>'}</div></div>
+  $("#view").innerHTML=`<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Provas e simulados feitos</h3>${T.length?`<table><tr><th>Data</th><th>Horário</th><th>Prova</th><th>Acertos</th><th>%</th><th></th></tr>${T.map(t=>{const r=resumo(t);const p=S.provas.find(p=>p.id===t.prova_id);
+   return `<tr><td>${fmtD(t.iniciada_em)}</td><td>${new Date(t.iniciada_em).toLocaleTimeString("pt-BR",{timeStyle:"short"})}–${t.finalizada_em?new Date(t.finalizada_em).toLocaleTimeString("pt-BR",{timeStyle:"short"}):"?"} <span class="sm">(${fmtMin(r.dur)})</span></td><td>${esc(p?.nome)}</td><td>${r.ac}/${r.val}</td><td class="${cor(r.pct)}">${pct(r.pct)}</td><td><button class="b g" onclick="VER='${t.id}';vHistorico()">ver</button> <button class="b g" onclick="del('${t.id}')">Apagar</button></td></tr>`}).join("")}</table>`:'<div class="sm">Nada registrado ainda.</div>'}</div></div>
   <div id="det"></div>`;
   if(VER){const t=S.tentativas.find(x=>x.id===VER);if(t)detalhe(t)}
 }
@@ -233,9 +252,9 @@ function detalhe(t){
   const r=resumo(t);
   const por={};for(const x of r.c){const d=x.q.disciplina;por[d]??={a:0,t:0};if(["acerto","erro","branco"].includes(x.res)){por[d].t++;if(x.res==="acerto")por[d].a++}}
   $("#det").innerHTML=`<div class="card" style="margin-top:12px"><h3>Correção: ${esc(S.provas.find(p=>p.id===t.prova_id)?.nome)} – ${fmtDH(t.iniciada_em)}</h3>
-  <div class="row"><b class="${cor(r.pct)}" style="font-size:22px">${pct(r.pct)}</b><span class="sm">${r.ac} certas • ${r.er} erradas • ${r.br} em branco</span></div>
-  <div class="row">${Object.entries(por).map(([d,v])=>`<span class="pill ${cor(100*v.a/v.t)}">${esc(d)} ${v.a}/${v.t}</span>`).join("")}</div>
-  <table><tr><th>Nº</th><th>Marcou</th><th>Gabarito</th><th></th><th>Assunto</th></tr>${r.c.map(x=>`<tr><td>${x.q.numero}</td><td>${x.marcou||"–"}</td><td>${x.q.gabarito||"?"}</td><td>${{acerto:"✅",erro:"❌",branco:"⬜",anulada:"🔶",sem_gabarito:"❔"}[x.res]}</td><td>${esc(x.q.assunto)}<div class="sm">${esc(x.q.disciplina)}</div></td></tr>`).join("")}</table></div>`;
+  <div class="row"><b class="${cor(r.pct)}" style="font-size:22px">${pct(r.pct)}</b><span class="sm">${r.ac} certas, ${r.er} erradas, ${r.br} em branco</span></div>
+  <div class="row">${Object.entries(por).map(([d,v])=>`<span class="tag ${cor(100*v.a/v.t)}">${esc(d)} ${v.a}/${v.t}</span>`).join("")}</div>
+  <table><tr><th>Nº</th><th>Marcou</th><th>Gabarito</th><th>Resultado</th><th>Assunto</th></tr>${r.c.map(x=>`<tr><td>${x.q.numero}</td><td>${x.marcou||"–"}</td><td>${x.q.gabarito||"?"}</td><td>${`<span class="res ${x.res}"></span>${{acerto:"certa",erro:"errada",branco:"em branco",anulada:"anulada",sem_gabarito:"sem gabarito"}[x.res]}`}</td><td>${esc(x.q.assunto)}<div class="sm">${esc(x.q.disciplina)}</div></td></tr>`).join("")}</table></div>`;
   $("#det").scrollIntoView({behavior:"smooth"});
 }
 
@@ -246,12 +265,12 @@ function vAnalise(){
   const prior=ass.filter(a=>a.p<70).sort((x,y)=>y.e-x.e||x.p-y.p);
   const disc=agregar(q=>q.disciplina).sort((a,b)=>a.p-b.p);
   $("#view").innerHTML=`<div class="grid">
-   <div class="card"><h3>Prioridades de estudo (&lt;70% de acerto)</h3>${prior.length?`<table><tr><th>Assunto</th><th>Erros</th><th>Acerto</th></tr>${prior.map(a=>`<tr><td>${esc(a.assunto)}<div class="sm">${esc(a.disciplina)}</div></td><td class="er">${a.e+a.b}</td><td class="${cor(a.p)}">${pct(a.p)}</td></tr>`).join("")}</table>`:'<div class="sm">Sem dados ou sem assuntos fracos.</div>'}</div>
+   <div class="card"><h3>O que estudar primeiro (abaixo de 70%)</h3>${prior.length?`<table><tr><th>Assunto</th><th>Erros</th><th>Acerto</th></tr>${prior.map(a=>`<tr><td>${esc(a.assunto)}<div class="sm">${esc(a.disciplina)}</div></td><td class="er">${a.e+a.b}</td><td class="${cor(a.p)}">${pct(a.p)}</td></tr>`).join("")}</table>`:'<div class="sm">Sem dados ou sem assuntos fracos.</div>'}</div>
    <div class="card"><h3>Erros por disciplina</h3><canvas id="c4"></canvas></div></div>
   <div class="card" style="margin-top:12px"><h3>Conteúdo do edital × seu desempenho</h3>
    <div class="sm">Cada linha é um assunto cobrado na prova. "Não praticado" = nunca apareceu nas suas tentativas.</div>
-   <table><tr><th>Bloco / disciplina</th><th>Assunto</th><th>Questões</th><th>Acerto</th></tr>${edit.sort((a,b)=>(a.a?a.a.p:-1)-(b.a?b.a.p:-1)).map(e=>`<tr><td>${esc(e.bloco)}<div class="sm">${esc(e.disciplina)}</div></td><td>${esc(e.assunto)}</td><td>${e.a?e.a.t:0}</td><td>${e.a?`<span class="${cor(e.a.p)}">${pct(e.a.p)}</span>`:'<span class="pill">não praticado</span>'}</td></tr>`).join("")}</table></div>`;
-  if(disc.length)chart("c4",{type:"bar",data:{labels:disc.map(d=>d.disciplina),datasets:[{label:"Erros",data:disc.map(d=>d.e),backgroundColor:"#d64545"},{label:"Brancos",data:disc.map(d=>d.b),backgroundColor:"#9aa4b5"},{label:"Acertos",data:disc.map(d=>d.a),backgroundColor:"#1a9e5c"}]},options:{indexAxis:"y",scales:{x:{stacked:true},y:{stacked:true}}}});
+   <table><tr><th>Bloco / disciplina</th><th>Assunto</th><th>Questões</th><th>Acerto</th></tr>${edit.sort((a,b)=>(a.a?a.a.p:-1)-(b.a?b.a.p:-1)).map(e=>`<tr><td>${esc(e.bloco)}<div class="sm">${esc(e.disciplina)}</div></td><td>${esc(e.assunto)}</td><td>${e.a?e.a.t:0}</td><td>${e.a?`<span class="${cor(e.a.p)}">${pct(e.a.p)}</span>`:'<span class="sm">não praticado</span>'}</td></tr>`).join("")}</table></div>`;
+  if(disc.length)chart("c4",{type:"bar",data:{labels:disc.map(d=>d.disciplina),datasets:[{label:"Erros",data:disc.map(d=>d.e),backgroundColor:"#C42B2B"},{label:"Brancos",data:disc.map(d=>d.b),backgroundColor:"#C9CFD6"},{label:"Acertos",data:disc.map(d=>d.a),backgroundColor:"#0E6B4F"}]},options:{indexAxis:"y",scales:{x:{stacked:true},y:{stacked:true}}}});
 }
 
 /* importar CSV */
